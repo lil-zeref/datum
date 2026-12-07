@@ -16,7 +16,7 @@ IAAC MaAI · Computational Design hackathon · 2026
 
 DATUM is a design tool for Rhino 8 and Grasshopper. Give it a room outline and a tile, and it tests hundreds of positions for the tile grid, cuts every tile to the real walls, and picks the layout that leaves the fewest thin slivers. It works on any room shape: rectangles, L-shapes, angled walls, arches and free-form rooms.
 
-**[Watch the demo](docs/DATUM_demo.mp4)** · [how to use it](#how-to-use-it) · [how it works](#how-it-works) · [where it breaks](#where-it-works-and-where-it-breaks)
+**[Watch the demo](docs/DATUM_demo.mp4)** · [see it live](#live-in-grasshopper) · [how to use it](#how-to-use-it) · [how it works](#how-it-works) · [where it breaks](#where-it-works-and-where-it-breaks)
 
 ![DATUM at work: a free-form room is drawn, a tile grid slides across it while a heatmap of 576 tested start positions fills in, the usual corner start leaves 10 red slivers at the walls, and DATUM picks the position marked in blue and leaves 7, the minimum for that shape](docs/hero.svg)
 
@@ -42,6 +42,12 @@ For one room and one tile, DATUM:
 ![A tour of DATUM in Rhino: a free-form room before and after, its heatmap, a narrow corridor, a 20 by 20 metre hall and a close-up of its corner, an arched room, an L-shaped room where the corner start is already best, and a rotated room where DATUM breaks](docs/tour.gif)
 
 <sub>Captured from Rhino 8 on the test rooms. Left: the site rule. Middle: DATUM. Right: the heatmap. Green tiles are full, orange are cut, red are slivers.</sub>
+
+### Live in Grasshopper
+
+![DATUM live in Grasshopper: the tile size, sliver limit and Style sliders are moved one at a time, and the Rhino viewport re-solves each time. Changing the tile to 346 by 600 mm gives 18 slivers with the site rule and 15 with DATUM; 795 by 449 mm gives 12 and 7; a 98 mm sliver limit gives 6 and 2; Style 0 and 1 move the picked start position on the heatmap](docs/live.gif)
+
+<sub>Recorded on the free-form room: a slider moves on the right and the layout, the before/after counts and the heatmap re-solve in Rhino. Nothing is staged; every frame is the real definition running.</sub>
 
 ## How it works
 
@@ -95,10 +101,19 @@ On the canvas the definition reads left to right: **inputs** (blue) → **DATUM*
 
 The score is DATUM's own design objective, not a building standard. "Best" means the best of the positions tested, under the weights the designer chose.
 
+## Deliverables (course brief)
+
+| Deliverable | Where |
+| --- | --- |
+| Presentation | [`docs/presentation/DATUM_slides.pdf`](docs/presentation/DATUM_slides.pdf), 13 slides |
+| GitHub repo | this repository |
+| Documentation | this README and the process document, [`docs/DATUM_process.pdf`](docs/DATUM_process.pdf) |
+| Video | [`docs/DATUM_demo.mp4`](docs/DATUM_demo.mp4), 82 s with captions; the tool in use: [live in Grasshopper](#live-in-grasshopper) |
+
 ## Files
 
 | File | What it is |
 | --- | --- |
 | [`Datum_v03.gh`](Datum_v03.gh) | The Grasshopper definition |
 | [`datum.py`](datum.py) | The script inside the DATUM component |
-| [`docs/`](docs/) | Demo video, animations, screenshots |
+| [`docs/`](docs/) | Demo video, live recording, process document, slides, animations |
