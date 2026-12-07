@@ -2,7 +2,7 @@
 
 <p align="center">
 Finds where the first tile goes, so the walls don't end in slivers<br>
-Sahil Khan<br>
+Sahil Khan · Amelia Courtney<br>
 IAAC MaAI · Computational Design hackathon · 2026
 </p>
 
